@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic Tac Toe - Multiplayer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Tic Tac Toe - Multiplayer</h1>
+
+        <!-- Home Screen -->
+        <div id="home-screen" class="screen active">
+            <button id="create-game-btn" class="btn btn-primary">Create New Game</button>
+            <div class="divider">OR</div>
+            <input type="text" id="room-code-input" placeholder="Enter Room Code" maxlength="6">
+            <button id="join-game-btn" class="btn btn-secondary">Join Game</button>
+        </div>
+
+        <!-- Waiting Screen -->
+        <div id="waiting-screen" class="screen">
+            <h2>Room Code</h2>
+            <div id="room-code-display" class="room-code"></div>
+            <p>Share this code with your friend!</p>
+            <div class="spinner"></div>
+            <p>Waiting for opponent...</p>
+            <button id="cancel-btn" class="btn btn-secondary">Cancel</button>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen">
+            <div class="game-info">
+                <div class="player-info">
+                    <span id="player-symbol">You are: X</span>
+                </div>
+                <div id="turn-indicator">Your turn</div>
+                <div class="room-info">Room: <span id="current-room"></span></div>
+            </div>
+
+            <div id="board" class="board">
+                <div class="cell" data-index="0"></div>
+                <div class="cell" data-index="1"></div>
+                <div class="cell" data-index="2"></div>
+                <div class="cell" data-index="3"></div>
+                <div class="cell" data-index="4"></div>
+                <div class="cell" data-index="5"></div>
+                <div class="cell" data-index="6"></div>
+                <div class="cell" data-index="7"></div>
+                <div class="cell" data-index="8"></div>
+            </div>
+
+            <div id="game-result" class="result hidden"></div>
+            <button id="new-game-btn" class="btn btn-secondary hidden">New Game</button>
+            <button id="leave-game-btn" class="btn btn-secondary">Leave Game</button>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script type="module" src="app.js"></script>
+</body>
+</html>
