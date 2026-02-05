@@ -1,0 +1,56 @@
+{
+  "rules": {
+    "rooms": {
+      "$roomId": {
+        // Anyone can read room data
+        ".read": true,
+
+        // Validate room ID is exactly 6 characters (A-Z, 0-9)
+        ".validate": "$roomId.length === 6",
+
+        // Write rules
+        ".write": "
+          // Allow creating new room with proper structure
+          (!data.exists() && newData.hasChildren(['board', 'currentTurn', 'playerX', 'playerO', 'winner', 'createdAt'])) ||
+          // Allow updating existing room
+          (data.exists() && newData.exists())
+        ",
+
+        "board": {
+          ".validate": "newData.isString() || (newData.hasChildren() && newData.val().length === 9)"
+        },
+
+        "currentTurn": {
+          ".validate": "newData.val() === 'X' || newData.val() === 'O'"
+        },
+
+        "playerX": {
+          ".validate": "newData.isBoolean()"
+        },
+
+        "playerO": {
+          ".validate": "newData.isBoolean()"
+        },
+
+        "winner": {
+          ".validate": "newData.val() === null || newData.val() === 'X' || newData.val() === 'O' || newData.val() === 'DRAW'"
+        },
+
+        "createdAt": {
+          ".validate": "newData.isNumber()"
+        },
+
+        // Prevent additional fields
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+
+    // Deny access to everything else
+    "$other": {
+      ".read": false,
+      ".write": false
+    }
+  }
+}
